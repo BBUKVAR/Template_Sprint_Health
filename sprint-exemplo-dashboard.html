@@ -1,0 +1,2569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sprint Health · Produto · Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  /* DESIGN TOKENS — SPRINT HEALTH REPORT */
+  :root {
+    --cpfl-blue:        #003D7A;
+    --cpfl-blue-deep:   #002855;
+    --cpfl-blue-med:    #0055A5;
+    --cpfl-blue-soft:   #E5EEF7;
+    --cpfl-green:       #4BA539;
+    --cpfl-green-soft:  #E4F1DE;
+    --cpfl-yellow:      #F5B800;
+    --cpfl-yellow-soft: #FCF1D1;
+    --cpfl-red:         #D8262F;
+    --cpfl-red-soft:    #F8DEDF;
+    --cpfl-orange:      #F18A00;
+    --cpfl-orange-soft: #FCEBD8;
+    --cpfl-cyan:        #0093C9;
+
+    --bg:        #F4F6FA;
+    --bg-elev:   #FFFFFF;
+    --bg-sunken: #EEF1F6;
+    --ink:       #0F1B2D;
+    --ink-2:     #34425A;
+    --ink-3:     #6B7790;
+    --ink-4:     #9AA3B6;
+    --line:      #DCE2EC;
+    --line-2:    #E9EDF3;
+
+    --radius-s: 4px;
+    --radius-m: 8px;
+    --radius-l: 12px;
+    --radius-xl: 16px;
+
+    --shadow-s: 0 1px 2px rgba(0, 61, 122, 0.05);
+    --shadow-m: 0 2px 8px rgba(0, 61, 122, 0.08), 0 1px 2px rgba(0, 61, 122, 0.04);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body::before {
+    content: '';
+    position: sticky;
+    top: 0;
+    display: block;
+    height: 3px;
+    background: var(--cpfl-blue);
+    z-index: 10;
+  }
+
+  .app {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 28px 32px 48px;
+  }
+
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  /* ===== HEADER ===== */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 28px;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .brand-row { display: flex; align-items: center; gap: 16px; }
+  .logo-mark { height: 56px; flex-shrink: 0; display: flex; align-items: center; }
+  .logo-mark svg { height: 100%; width: auto; display: block; }
+
+  .brand-text-block { display: flex; flex-direction: column; }
+  .brand-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cpfl-blue);
+    margin-bottom: 4px;
+  }
+  .brand-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cpfl-blue-deep);
+    letter-spacing: -0.01em;
+  }
+
+  .header-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .meta-row {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  /* =========================================================
+     SPRINT BANNER (2 linhas: identity+timeline · resultado)
+     ========================================================= */
+  .sprint-banner {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    padding: 22px 28px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-s);
+  }
+  .banner-row1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line-2);
+    margin-bottom: 18px;
+  }
+
+  .sprint-id .sprint-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+    white-space: nowrap;
+  }
+  .sprint-id h2 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--cpfl-blue-deep);
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .sprint-id .sprint-name {
+    font-size: 13px;
+    color: var(--ink-2);
+    margin-top: 6px;
+    white-space: nowrap;
+  }
+
+  /* Timeline da direita */
+  .day-progress {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .day-progress .meta-row {
+    margin-bottom: 8px;
+    white-space: nowrap;
+  }
+  .day-track {
+    display: flex;
+    gap: 3px;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+  }
+  .day-cell {
+    width: 11px; height: 26px;
+    border-radius: 2px;
+    background: var(--cpfl-blue);
+  }
+  .day-cell.weekend { background: var(--line); }
+  .day-cell.holiday { background: var(--cpfl-red-soft); }
+  .day-total {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cpfl-blue-deep);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .day-total .label {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-3);
+    margin-left: 6px;
+  }
+
+  /* Resultado (linha 2, full-width) */
+  .banner-result {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .banner-result .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cpfl-blue);
+    padding: 5px 10px;
+    background: var(--cpfl-blue-soft);
+    border-radius: var(--radius-s);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .banner-result p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+
+  /* status badges */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+  .status-badge .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+  }
+  .status-closed { background: var(--bg-sunken); color: var(--ink-2); }
+  .status-closed .dot { background: var(--ink-3); }
+
+  /* ===== SECTION HEADERS ===== */
+  .section { margin-bottom: 24px; }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    gap: 16px;
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--cpfl-blue-deep);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::before {
+    content: '';
+    width: 3px; height: 16px;
+    background: var(--cpfl-blue);
+    border-radius: 2px;
+  }
+  .section-sub {
+    font-size: 12px;
+    color: var(--ink-3);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.06em;
+  }
+
+  /* ===== KPI STRIP ===== */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .kpi-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-s);
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-card.primary::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--cpfl-blue);
+  }
+  .kpi-card.success::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--cpfl-green);
+  }
+  .kpi-card.warn::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--cpfl-red);
+  }
+  .kpi-card.info::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--cpfl-yellow);
+  }
+  .kpi-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 8px;
+  }
+  .kpi-value {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .kpi-value .num {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--cpfl-blue-deep);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .kpi-value .unit {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+  .kpi-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-3);
+    margin-top: 8px;
+  }
+  .kpi-sub.up    { color: var(--cpfl-red); }
+  .kpi-sub.down  { color: var(--cpfl-green); }
+  .kpi-sub.warn  { color: #8C5E00; }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    padding: 22px 24px;
+    box-shadow: var(--shadow-s);
+  }
+
+  /* ===== BURNDOWN ===== */
+  .row-burndown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .row-burndown > .card:first-child { grid-column: span 3; }
+  .row-burndown > .card:last-child { grid-column: span 1; }
+
+  .burndown-chart { width: 100%; height: 280px; margin-top: 40px; margin-bottom: 32px; }
+  .burndown-marker { cursor: pointer; }
+  .burndown-marker .hit-target { pointer-events: all; }
+  .burndown-marker .dot {
+    transition: r 0.15s ease;
+    pointer-events: none;
+  }
+  .burndown-marker:hover .dot { r: 6; }
+  .burndown-marker.active .dot {
+    r: 7;
+    filter: drop-shadow(0 0 6px rgba(216, 38, 47, 0.55));
+  }
+
+  /* Popover de evento clicável */
+  .bd-popover {
+    position: absolute;
+    z-index: 100;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-m);
+    padding: 16px 20px 14px;
+    width: 320px;
+    max-width: calc(100vw - 32px);
+    font-family: 'Manrope', sans-serif;
+  }
+  .bd-popover[hidden] { display: none; }
+  .bd-popover::before {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--bg-elev);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    transform: rotate(45deg);
+    bottom: -7px;
+    left: var(--arrow-x, 50%);
+    margin-left: -6px;
+  }
+  .bd-popover[data-arrow="top"]::before {
+    top: -7px;
+    bottom: auto;
+    border: none;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .bd-popover-close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    width: 22px;
+    height: 22px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: var(--ink-3);
+    font-size: 18px;
+    line-height: 1;
+    border-radius: var(--radius-s);
+    transition: background 0.15s;
+  }
+  .bd-popover-close:hover { background: var(--bg-sunken); color: var(--ink); }
+
+  .bd-tt-head {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--cpfl-blue-deep);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--line-2);
+    padding-right: 24px;
+  }
+  .bd-tt-section {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-top: 10px;
+    margin-bottom: 6px;
+  }
+  .bd-tt-line {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.55;
+    margin-bottom: 2px;
+  }
+  .bd-tt-event {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.5;
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 4px;
+  }
+  .bd-tt-event::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--cpfl-blue);
+    font-weight: 700;
+  }
+  .bd-tt-foot {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line-2);
+    font-style: italic;
+  }
+  .bd-tt-warn {
+    color: var(--cpfl-red);
+    font-weight: 600;
+  }
+
+  .burndown-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+  }
+  .burndown-hint .pulse {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--cpfl-red);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
+  }
+  .legend {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .legend-item .swatch {
+    width: 14px; height: 3px; border-radius: 2px;
+  }
+  .legend-item.dashed .swatch {
+    background-image: linear-gradient(to right, currentColor 50%, transparent 50%);
+    background-size: 6px 3px;
+    background-repeat: repeat-x;
+    background-color: transparent;
+  }
+
+  .burndown-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-2);
+  }
+  .stat-block .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .stat-block .stat-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--cpfl-blue-deep);
+    margin-top: 2px;
+  }
+  .stat-block .stat-hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+
+  /* Donut */
+  .row-burndown > .card:last-child {
+    display: flex;
+    flex-direction: column;
+  }
+  .donut-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    padding-bottom: 4px;
+  }
+  .donut-svg { width: 200px; height: 200px; }
+  .donut-list {
+    width: 100%;
+  }
+  .donut-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line-2);
+  }
+  .donut-row:last-child { border-bottom: none; }
+  .donut-row .name {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .donut-row .label-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .donut-row .sub-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    padding-left: 18px;
+  }
+  .donut-row .swatch {
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .donut-row .value {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: var(--cpfl-blue-deep);
+    font-size: 18px;
+  }
+
+  /* ===== CAPACITY POR DEV ===== */
+  .dev-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 110px;
+    gap: 16px;
+    align-items: center;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line-2);
+    border-radius: var(--radius-s);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .dev-row:hover {
+    background: var(--bg-sunken);
+  }
+  .dev-row.active {
+    background: var(--bg-sunken);
+  }
+  .dev-row.active .dev-bar {
+    box-shadow: 0 0 0 2px rgba(0, 61, 122, 0.15);
+  }
+  .dev-row:last-child { border-bottom: none; }
+
+  .dev-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .dev-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+
+  .dev-bar {
+    position: relative;
+    height: 26px;
+    background: var(--bg-sunken);
+    border-radius: var(--radius-s);
+    overflow: hidden;
+  }
+  .dev-bar .seg {
+    position: absolute;
+    top: 0; bottom: 0;
+  }
+  .seg-done    { background: var(--cpfl-green); }
+  .seg-pending { background: #B8C0CE; }
+  .seg-deprio  { background: #D8262F; }
+
+  .dev-numbers {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.4;
+  }
+  .dev-numbers .pct {
+    font-family: 'Manrope', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cpfl-blue-deep);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .dev-numbers .row1 {
+    color: var(--ink-2);
+    font-weight: 600;
+    font-size: 11.5px;
+  }
+  .dev-numbers .row2 {
+    color: var(--ink-3);
+    font-size: 10.5px;
+    margin-top: 1px;
+  }
+
+  /* ===== POPOVER DE DEV — Linhas de card com status ===== */
+  .dev-card-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 3px 0;
+    font-size: 11.5px;
+    color: var(--ink-2);
+  }
+  .dev-card-line .card-info {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dev-card-line .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+  }
+  .dev-card-line .name {
+    color: var(--ink-3);
+    margin-left: 4px;
+  }
+  .dev-card-line .check-done {
+    color: var(--cpfl-green);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  .dev-card-line .check-pending {
+    color: var(--ink-4);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  .dev-card-line .check-deprio {
+    color: #D8262F;
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  .dev-status-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .status-concluido     { background: var(--cpfl-green-soft); color: #2D6024; }
+  .status-em-testes     { background: var(--cpfl-green-soft); color: #2D6024; }
+  .status-aguard-testes { background: var(--bg-sunken);       color: var(--ink-3); }
+  .status-aguard-dev    { background: var(--bg-sunken);       color: var(--ink-3); }
+  .status-despriorizado { background: var(--cpfl-red-soft);   color: #8C1F25; }
+
+  /* ===== ROW 3 COLUMNS ===== */
+  .row-3col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  /* Composição do escopo */
+  .scope-bar {
+    display: flex;
+    height: 32px;
+    border-radius: var(--radius-s);
+    overflow: hidden;
+    margin-top: 14px;
+    margin-bottom: 8px;
+  }
+  .scope-bar .seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .scope-list {
+    margin-top: 10px;
+  }
+  .scope-list .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    font-size: 12.5px;
+    border-bottom: 1px solid var(--line-2);
+  }
+  .scope-list .row:last-child { border-bottom: none; }
+  .scope-list .name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .scope-list .swatch {
+    width: 10px; height: 10px; border-radius: 2px;
+  }
+  .scope-list .value {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+  }
+
+  /* Riscos */
+  .risk-list { margin-top: 6px; }
+  .risk-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line-2);
+  }
+  .risk-item:last-child { border-bottom: none; }
+  .risk-item .label-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .risk-item .severity-bar {
+    width: 3px; height: 24px;
+    border-radius: 2px;
+  }
+  .risk-item .severity-bar.high { background: var(--cpfl-red); }
+  .risk-item .severity-bar.med  { background: var(--cpfl-yellow); }
+  .risk-item .severity-bar.low  { background: var(--cpfl-green); }
+  .risk-item .num {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cpfl-blue-deep);
+  }
+
+  /* Throughput diário */
+  .throughput-wrap { margin-top: 12px; }
+  .throughput-day {
+    display: grid;
+    grid-template-columns: auto 1fr 24px;
+    gap: 10px;
+    align-items: center;
+    padding: 4px 0;
+    font-size: 12px;
+  }
+  .throughput-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-3);
+    letter-spacing: 0.05em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .day-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    padding: 1px 5px;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .tag-fds     { background: var(--bg-sunken);      color: var(--ink-3); }
+  .tag-feriado { background: var(--cpfl-red-soft);  color: #8C1F25; }
+  .throughput-bar {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .throughput-bar .dot {
+    width: 14px; height: 14px;
+    border-radius: 3px;
+    background: var(--cpfl-green);
+  }
+  .throughput-bar .dot.weekend {
+    background: var(--line);
+  }
+  .throughput-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-2);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  /* ===== HIGHLIGHTS ===== */
+  .highlights {
+    background: var(--cpfl-blue-deep);
+    border-radius: var(--radius-l);
+    padding: 26px 28px;
+    color: white;
+  }
+  .highlights .section-title { color: white; }
+  .highlights .section-title::before { background: var(--cpfl-yellow); }
+  .highlights .section-sub { color: rgba(255,255,255,0.6); }
+
+  .highlight-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .highlight-item {
+    border-left: 3px solid;
+    padding: 4px 0 4px 14px;
+  }
+  .highlight-item .h-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .highlight-item .h-text {
+    font-size: 14px;
+    line-height: 1.45;
+    color: rgba(255,255,255,0.92);
+  }
+  .h-win  { border-color: var(--cpfl-green); }
+  .h-win  .h-label { color: #97D08A; }
+  .h-risk { border-color: var(--cpfl-orange); }
+  .h-risk .h-label { color: #FFC081; }
+  .h-note { border-color: var(--cpfl-yellow); }
+  .h-note .h-label { color: #FFD96B; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+  }
+
+  /* ============================================================
+     RESPONSIVE — TABLET (1100px) / MOBILE (880px) / PHONE (560px)
+     ============================================================ */
+
+  /* --- Laptop pequeno / iPad landscape (≤ 1100px) --- */
+  @media (max-width: 1100px) {
+    .app {
+      padding: 24px 24px 40px;
+    }
+
+    /* KPI: 4 → 2 colunas */
+    .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Burndown + Donut: 2 cols → empilha */
+    .row-burndown {
+      grid-template-columns: 1fr;
+    }
+
+    .burndown-chart {
+      height: 260px;
+    }
+  }
+
+  /* --- Tablet portrait / Mobile grande (≤ 880px) --- */
+  @media (max-width: 880px) {
+    .app {
+      padding: 18px 16px 32px;
+    }
+
+    /* Header: stack vertical */
+    .header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 22px;
+    }
+    .header-meta {
+      align-items: flex-start;
+    }
+    .brand-title {
+      font-size: 19px;
+    }
+    .logo-mark {
+      height: 48px;
+    }
+
+    /* Sprint banner: stack vertical */
+    .sprint-banner {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding: 20px 22px;
+    }
+    .sprint-id h2 {
+      font-size: 21px;
+    }
+    .day-progress {
+      text-align: left;
+    }
+    .day-track {
+      justify-content: flex-start;
+      margin-left: 0;
+      max-width: none;
+    }
+
+    /* Burndown stats: mantém 3 cols mesmo em viewport apertada */
+    .burndown-stats {
+      gap: 12px;
+    }
+    .stat-block .stat-value {
+      font-size: 18px;
+    }
+
+    /* Capacity por dev: stack nome em cima, barra + números embaixo */
+    .dev-row {
+      grid-template-columns: 1fr 90px;
+      grid-template-rows: auto auto;
+      gap: 8px 12px;
+    }
+    .dev-row > div:first-child {
+      grid-column: 1 / -1;
+    }
+    .dev-row .dev-bar {
+      grid-column: 1;
+    }
+    .dev-row .dev-numbers {
+      grid-column: 2;
+    }
+
+    /* Planejado x Realizado: trio (3 cols) e duplas (2 cols) → 1 col */
+    section[style*="grid-template-columns: 1fr 1fr"],
+    div[style*="grid-template-columns: 1fr 1fr 1fr"],
+    div[style*="grid-template-columns: 1fr 1fr"] {
+      grid-template-columns: 1fr !important;
+    }
+    div[style*="grid-template-columns: repeat(3, 1fr)"] {
+      grid-template-columns: 1fr !important;
+    }
+
+    /* Highlights: 2 → 1 col */
+    .highlight-grid {
+      grid-template-columns: 1fr;
+    }
+
+    /* Cards padding menor */
+    .card {
+      padding: 18px 18px;
+    }
+
+    /* Section title menor */
+    .section-title {
+      font-size: 15px;
+    }
+  }
+
+  /* --- Smartphone (≤ 560px) --- */
+  @media (max-width: 560px) {
+    .app {
+      padding: 12px 12px 24px;
+    }
+
+    /* Header ainda mais compacto */
+    .brand-title {
+      font-size: 17px;
+    }
+    .logo-mark {
+      height: 42px;
+    }
+
+    /* Sprint banner */
+    .sprint-banner {
+      padding: 18px 18px;
+    }
+    .sprint-id h2 {
+      font-size: 19px;
+    }
+    .status-badge {
+      display: inline-flex;
+      margin-left: 8px;
+    }
+
+    /* KPI: 2 → 1 col em telas bem pequenas */
+    .kpi-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .kpi-card {
+      padding: 14px 16px;
+    }
+    .kpi-value .num {
+      font-size: 26px;
+    }
+
+    /* Burndown menor */
+    .burndown-chart {
+      height: 220px;
+    }
+
+    /* Burndown stats colapsa pra 1 col só em mobile real */
+    .burndown-stats {
+      grid-template-columns: 1fr !important;
+      gap: 14px;
+    }
+
+    /* Donut menor */
+    .donut-svg {
+      width: 140px;
+      height: 140px;
+    }
+
+    /* Cards padding muito reduzido */
+    .card {
+      padding: 16px 14px;
+    }
+
+    /* Capacity dev row compactado */
+    .dev-row {
+      padding: 12px 10px;
+      grid-template-columns: 1fr 80px;
+    }
+
+    /* Throughput */
+    .throughput-day {
+      gap: 8px;
+      font-size: 11px;
+    }
+    .day-tag {
+      font-size: 7.5px;
+      padding: 1px 4px;
+    }
+
+    /* Highlights */
+    .highlights {
+      padding: 20px 18px;
+    }
+
+    /* Footer stack */
+    .footer {
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-start;
+    }
+
+    /* Section title */
+    .section-title {
+      font-size: 14px;
+    }
+    .section-sub {
+      font-size: 11px;
+    }
+
+    /* Popover menor em mobile */
+    .bd-popover {
+      width: 280px;
+      padding: 14px 16px 12px;
+    }
+  }
+
+  /* --- Smartphone muito pequeno (≤ 380px) --- */
+  @media (max-width: 380px) {
+    .app {
+      padding: 10px 10px 20px;
+    }
+    .brand-eyebrow {
+      font-size: 10px;
+    }
+    .brand-title {
+      font-size: 16px;
+    }
+    .burndown-chart {
+      height: 200px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="brand-row">
+      <div class="logo-mark" aria-label="Sprint Health">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="36" width="12" height="22" rx="2" fill="#4BA539"/>
+          <rect x="26" y="22" width="12" height="36" rx="2" fill="#F5B800"/>
+          <rect x="46" y="8" width="12" height="50" rx="2" fill="#003D7A"/>
+        </svg>
+      </div>
+      <div class="brand-text-block">
+        <div class="brand-eyebrow">Produto · Sprint Health</div>
+        <h1 class="brand-title">Sprint 24</h1>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-row">05/05 — 19/05/2025 · 15 dias corridos</div>
+      <div class="meta-row">Encerrada por PM responsável · 19/05 17:00</div>
+    </div>
+  </header>
+
+  <!-- ===== SPRINT BANNER ===== -->
+  <section class="sprint-banner">
+
+    <!-- Linha 1: Identidade + Timeline -->
+    <div class="banner-row1">
+      <div class="sprint-id">
+        <div class="sprint-eyebrow">Dev · Sprint encerrada</div>
+        <h2>
+          Sprint 24
+          <span class="status-badge status-closed"><span class="dot"></span>Fechada</span>
+        </h2>
+        <div class="sprint-name">11 planejados · 12 entregues · 1 despriorizado</div>
+      </div>
+
+      <div class="day-progress">
+        <div class="meta-row">15 dias · 11 úteis · 4 não úteis</div>
+        <!-- 15 cells: 05 (ter), 06 (qua), 07 (qui), 08 (sex),
+             09 (sáb), 10 (dom), 11 (seg), 12 (ter), 13 (qua), 14 (qui), 15 (sex),
+             16 (sáb), 17 (dom), 18 (seg), 19 (ter) -->
+        <div class="day-track">
+          <span class="day-cell"></span>
+          <span class="day-cell"></span>
+          <span class="day-cell"></span>
+          <span class="day-cell"></span>
+          <span class="day-cell weekend"></span>
+          <span class="day-cell weekend"></span>
+          <span class="day-cell"></span>
+          <span class="day-cell"></span>
+          <span class="day-cell"></span>
+          <span class="day-cell"></span>
+          <span class="day-cell"></span>
+          <span class="day-cell weekend"></span>
+          <span class="day-cell weekend"></span>
+          <span class="day-cell"></span>
+          <span class="day-cell"></span>
+        </div>
+        <div class="day-total">05/05 — 19/05<span class="label">2025</span></div>
+      </div>
+    </div>
+
+    <!-- Linha 2: Resultado em largura completa -->
+    <div class="banner-result">
+      <span class="label">Resultado</span>
+      <p><strong>Do planejado: 9 de 11 cards entregues (82%) · 1 despriorizado.</strong> <strong>Fora do escopo: 3 cards entregues (100%).</strong> Sprint saudável: time entregou 12 de 14 cards trabalhados · 1 card em revisão · 1 despriorizado conscientemente por capacity.</p>
+    </div>
+
+  </section>
+
+  <!-- ===== KPI STRIP ===== -->
+  <section class="section">
+    <div class="kpi-grid">
+      <div class="kpi-card primary">
+        <div class="kpi-label">Planejado</div>
+        <div class="kpi-value"><span class="num">11</span><span class="unit">cards · 30 pts</span></div>
+        <div class="kpi-sub">3 iniciativas (Onboarding · Relatórios · Notificações) + sustentação</div>
+      </div>
+      <div class="kpi-card success">
+        <div class="kpi-label">Realizado do plano</div>
+        <div class="kpi-value"><span class="num">9</span><span class="unit">/ 11 cards · 82%</span></div>
+        <div class="kpi-sub">22 de 30 pts entregues · 1 despriorizado (5 pts) · 1 em QA</div>
+      </div>
+      <div class="kpi-card info">
+        <div class="kpi-label">Fora do escopo</div>
+        <div class="kpi-value"><span class="num">3</span><span class="unit">cards</span></div>
+        <div class="kpi-sub">2 novos · 1 retorno de ajuste</div>
+      </div>
+      <div class="kpi-card success">
+        <div class="kpi-label">Realizado fora do escopo</div>
+        <div class="kpi-value"><span class="num">3</span><span class="unit">/ 3 cards · 100%</span></div>
+        <div class="kpi-sub">4 pts entregues · todos absorvidos com sucesso</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BURNDOWN + STATUS ===== -->
+  <section class="row-burndown section">
+
+    <!-- BURNDOWN -->
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h3 class="section-title">Burndown da sprint</h3>
+          <div class="section-sub">01 / Saúde da sprint · pts restantes por dia</div>
+        </div>
+        <div class="legend">
+          <span class="legend-item dashed" style="color:var(--ink-2)"><span class="swatch"></span>Ideal</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--cpfl-red)"></span>Real</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--cpfl-yellow)"></span>Escopo</span>
+        </div>
+      </div>
+
+      <!--
+        Burndown SVG (legado de versão anterior).
+        Eixo X: 13 dias (D0..D13). Eixo Y: 0..24 pts.
+        viewBox 720x280, padding left=36 right=16 top=20 bottom=28
+        plotW = 668, plotH = 232
+        Para 14 pontos no X (D0..D13): step = 668 / 13 = 51.4
+        Y: y = 248 - (val/24) * 220   (val=24 → y=28; val=0 → y=248)
+
+        Dados reais (calculados a partir da timeline):
+        D0 (23/abr) início:                   24 pts no escopo, 0 pts dev-done → restante = 22 (escopo inicial era 22 pts)
+        D0 (23/abr) fim do dia:               escopo 22, done = 2 pts (1735) → restante = 20
+                                              (1589 e 1590 fechados sem SP — não mexem em pts)
+        D1 (24/abr) fim:                      restante = 20
+        D2 (25/abr - sáb):                    restante = 20
+        D3 (26/abr - dom):                    restante = 20
+        D4 (27/abr - seg):                    restante = 20
+        D5 (28/abr) fim:                      done = 3 (1691 +1pt) → restante = 19
+        D6 (29/abr) fim:                      restante = 19
+        D7 (30/abr) fim:                      restante = 19 (1706, 1702 fechados sem SP)
+        D8 (01/mai - feriado):                restante = 19
+        D9 (02/mai - sáb):                    restante = 19
+        D10 (03/mai - dom):                   restante = 19
+        D11 (04/mai) fim:                     escopo subiu pra 24, restante = 21 (1751 ganha SP)
+        D12 (05/mai) fim:                     done = 8 (1751 +2, 1296 +2, 1693 +1) → restante = 16
+
+        Ideal: linha diagonal de 22 a 0 ao longo de 13 dias.
+        Vou plotar 14 pontos (D0..D13) representando final do dia.
+      -->
+      <svg class="burndown-chart" viewBox="0 0 720 280" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <!--
+          Sprint 24: 15 dias (D0..D14) + FIM = 16 labels, 15 intervalos
+          668/15 = 44.53 por intervalo
+          Y axis: max 40 pts. 220/40 = 5.5 por pt.
+
+          Burndown SAUDÁVEL com pequena alteração de escopo no D6/D7 (2 cards adicionados):
+
+          Pontos diários (pts remanescentes EOD):
+            D0 (05/05) ter: 30 (escopo inicial)
+            D1 (06/05) qua: 27 (-3 PROJ-101)
+            D2 (07/05) qui: 24 (-3 PROJ-102)
+            D3 (08/05) sex: 21 (-3 PROJ-107)
+            D4-D5 (09-10/05) FDS: 21
+            D6 (11/05) seg: 18 (+2 PROJ-112 add, -3 PROJ-108, -2 PROJ-105)
+            D7 (12/05) ter: 19 (+2 PROJ-113 add, -1 PROJ-106) -- pequeno gap
+            D8 (13/05) qua: 11 (-5 PROJ-104 desprio, -3 PROJ-103)
+            D9 (14/05) qui: 7 (-2 PROJ-109, -2 PROJ-113, -0 PROJ-098 add+done)
+            D10 (15/05) sex: 3 (-2 PROJ-111, -2 PROJ-112)
+            D11-D12 (16-17/05) FDS: 3
+            D13 (18/05) seg: 3
+            D14 (19/05) ter: 3 (PROJ-110 em QA)
+            FIM: 3
+        -->
+        <!-- grid horizontal -->
+        <g stroke="#E9EDF3" stroke-width="1" fill="none">
+          <line x1="36" y1="28"  x2="704" y2="28"  stroke-dasharray="2 4"/>
+          <line x1="36" y1="83"  x2="704" y2="83"  stroke-dasharray="2 4"/>
+          <line x1="36" y1="138" x2="704" y2="138" stroke-dasharray="2 4"/>
+          <line x1="36" y1="193" x2="704" y2="193" stroke-dasharray="2 4"/>
+          <line x1="36" y1="248" x2="704" y2="248" stroke="#DCE2EC"/>
+        </g>
+
+        <!-- regiões "dias não úteis" (FDS) -->
+        <!-- D4-D5 (09-10/05 sáb-dom): x = 214.13 → 303.20 -->
+        <rect x="214.13" y="20" width="89.07" height="228" fill="#F4F6FA" opacity="0.7"/>
+        <!-- D11-D12 (16-17/05 sáb-dom): x = 525.87 → 614.93 -->
+        <rect x="525.87" y="20" width="89.07" height="228" fill="#F4F6FA" opacity="0.7"/>
+
+        <!-- Y axis labels -->
+        <g font-family="JetBrains Mono" font-size="10" fill="#6B7790">
+          <text x="28" y="32"  text-anchor="end">40</text>
+          <text x="28" y="87"  text-anchor="end">30</text>
+          <text x="28" y="142" text-anchor="end">20</text>
+          <text x="28" y="197" text-anchor="end">10</text>
+          <text x="28" y="252" text-anchor="end">0</text>
+        </g>
+
+        <!-- X axis labels -->
+        <g font-family="JetBrains Mono" font-size="9" fill="#6B7790" text-anchor="middle">
+          <text x="36"     y="270">05/05</text>
+          <text x="80.53"  y="270">06</text>
+          <text x="125.07" y="270">07</text>
+          <text x="169.60" y="270">08</text>
+          <text x="214.13" y="270">09</text>
+          <text x="258.67" y="270">10</text>
+          <text x="303.20" y="270">11</text>
+          <text x="347.73" y="270">12</text>
+          <text x="392.27" y="270">13</text>
+          <text x="436.80" y="270">14</text>
+          <text x="481.33" y="270">15</text>
+          <text x="525.87" y="270">16</text>
+          <text x="570.40" y="270">17</text>
+          <text x="614.93" y="270">18</text>
+          <text x="659.47" y="270">19</text>
+          <text x="704"    y="270">FIM</text>
+        </g>
+
+        <!-- linha ideal (tracejada) — de (D0, 30 pts) a (FIM, 0 pts) -->
+        <line x1="36" y1="83" x2="704" y2="248" stroke="#34425A" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>
+
+        <!-- linha de escopo (amarelo): 30 → 32 (D6) → 34 (D7) → 29 (D8 desprio) -->
+        <polyline
+          fill="none"
+          stroke="#F5B800"
+          stroke-width="1.8"
+          stroke-dasharray="3 3"
+          points="36,83 80.53,83 125.07,83 169.60,83 214.13,83 258.67,83 303.20,72 347.73,61 392.27,88.5 436.80,88.5 481.33,88.5 525.87,88.5 570.40,88.5 614.93,88.5 659.47,88.5 704,88.5"
+        />
+
+        <!-- linha real (vermelho) - pts restantes ao final de cada dia -->
+        <polyline
+          fill="none"
+          stroke="#D8262F"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          points="36,83 80.53,99.5 125.07,116 169.60,132.5 214.13,132.5 258.67,132.5 303.20,149 347.73,143.5 392.27,187.5 436.80,209.5 481.33,231.5 525.87,231.5 570.40,231.5 614.93,231.5 659.47,231.5 704,231.5"
+        />
+        <g fill="#D8262F">
+          <!-- D0 · 05/05 · 30 pts (escopo inicial) -->
+          <g class="burndown-marker" data-content-id="d0" role="button" tabindex="0" aria-label="Evento de 05/05, D0 — início">
+            <circle class="dot" cx="36" cy="83" r="3"/>
+            <circle class="hit-target" cx="36" cy="83" r="14" fill="transparent"/>
+          </g>
+
+          <!-- D7 · 12/05 · 19 pts (PEQUENO GAP - escopo subiu pra 34) -->
+          <g class="burndown-marker" data-content-id="d7" role="button" tabindex="0" aria-label="Evento de 12/05, D7 — alteração de escopo">
+            <circle class="dot" cx="347.73" cy="143.5" r="4"/>
+            <circle class="hit-target" cx="347.73" cy="143.5" r="14" fill="transparent"/>
+          </g>
+
+          <!-- D8 · 13/05 · 11 pts (DESPRIORIZAÇÃO) -->
+          <g class="burndown-marker" data-content-id="d8" role="button" tabindex="0" aria-label="Evento de 13/05, D8 — despriorização">
+            <circle class="dot" cx="392.27" cy="187.5" r="4"/>
+            <circle class="hit-target" cx="392.27" cy="187.5" r="14" fill="transparent"/>
+          </g>
+
+          <!-- D10 · 15/05 · 3 pts (FECHAMENTO DO TRABALHO) -->
+          <g class="burndown-marker" data-content-id="d10" role="button" tabindex="0" aria-label="Evento de 15/05, D10 — encerramento de entregas">
+            <circle class="dot" cx="481.33" cy="231.5" r="4"/>
+            <circle class="hit-target" cx="481.33" cy="231.5" r="14" fill="transparent"/>
+          </g>
+        </g>
+
+        <!-- Tag "ESCOPO +4 D6/D7" -->
+        <line x1="347.73" y1="61" x2="347.73" y2="40" stroke="#F5B800" stroke-width="1.5" stroke-dasharray="2 2"/>
+        <text x="356" y="36" font-family="JetBrains Mono" font-size="9" font-weight="600" fill="#8C5E00">+4 pts (2 cards add)</text>
+
+        <!-- Tag "DESPRIO -5" no D8 -->
+        <line x1="392.27" y1="187.5" x2="392.27" y2="165" stroke="#D8262F" stroke-width="1.5" stroke-dasharray="2 2"/>
+        <text x="400" y="161" font-family="JetBrains Mono" font-size="9" font-weight="600" fill="#8C1F25">-5 pts (PROJ-104)</text>
+
+        <!-- Final do sprint -->
+        <text x="664" y="246" font-family="JetBrains Mono" font-size="9" font-weight="600" fill="#D8262F">3 pts em QA</text>
+      </svg>
+
+      <div class="burndown-hint">
+        <span class="pulse"></span>
+        Clique nos pontos vermelhos para ver o que aconteceu em cada marco
+      </div>
+
+      <div class="burndown-stats">
+        <div class="stat-block">
+          <div class="stat-label">Pts entregues</div>
+          <div class="stat-value">26 pts</div>
+          <div class="stat-hint">de 29 no escopo final (90%)</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-label">Variação de escopo</div>
+          <div class="stat-value">+4 / -5</div>
+          <div class="stat-hint">2 cards add · 1 desprio</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-label">Aderência ao plano</div>
+          <div class="stat-value">9 / 11</div>
+          <div class="stat-hint">82% cards planejados entregues</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATUS DONUT -->
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h3 class="section-title">Distribuição</h3>
+          <div class="section-sub">02 / Status final dos cards</div>
+        </div>
+      </div>
+
+      <div class="donut-wrap">
+        <!--
+          Donut SVG - Sprint 24.
+          Total = 14 cards.
+
+          Distribuição final:
+            CONCLUÍDO (dev-done):           12 cards = 85.7%   (verde)
+            EM REVISÃO · QA dev:             1 card  =  7.1%   (amarelo)  PROJ-110
+            DESPRIORIZADO (saiu do escopo):  1 card  =  7.1%   (vermelho) PROJ-104
+
+          Circunferência ≈ 502.65
+            CONCLUÍDO: 430.84 · EM REV QA: 35.90 · DESPRIO: 35.90
+        -->
+        <svg class="donut-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(100,100) rotate(-90)">
+            <!-- CONCLUÍDO (verde) -->
+            <circle r="80" fill="none" stroke="#4BA539"
+                    stroke-width="28"
+                    stroke-dasharray="430.84 71.81"
+                    stroke-dashoffset="0"/>
+            <!-- EM REVISÃO · QA dev (amarelo) -->
+            <circle r="80" fill="none" stroke="#F5B800"
+                    stroke-width="28"
+                    stroke-dasharray="35.90 466.75"
+                    stroke-dashoffset="-430.84"/>
+            <!-- DESPRIORIZADO (vermelho) -->
+            <circle r="80" fill="none" stroke="#D8262F"
+                    stroke-width="28"
+                    stroke-dasharray="35.90 466.75"
+                    stroke-dashoffset="-466.74"/>
+          </g>
+          <text x="100" y="96" text-anchor="middle" font-family="Manrope" font-size="32" font-weight="700" fill="#002855">14</text>
+          <text x="100" y="116" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6B7790" letter-spacing="1.5">CARDS</text>
+        </svg>
+
+        <div class="donut-list">
+          <div class="donut-row">
+            <span class="name">
+              <span class="label-line"><span class="swatch" style="background:#4BA539"></span>Concluído</span>
+              <span class="sub-line">desenvolvimento concluído</span>
+            </span>
+            <span class="value">12</span>
+          </div>
+          <div class="donut-row">
+            <span class="name">
+              <span class="label-line"><span class="swatch" style="background:#F5B800"></span>Em revisão · QA dev</span>
+              <span class="sub-line">aguardando QA</span>
+            </span>
+            <span class="value">1</span>
+          </div>
+          <div class="donut-row">
+            <span class="name">
+              <span class="label-line"><span class="swatch" style="background:#D8262F"></span>Despriorizado</span>
+              <span class="sub-line">saiu da sprint mid-flight</span>
+            </span>
+            <span class="value">1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CAPACITY POR DEV ===== -->
+  <section class="section">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h3 class="section-title">Distribuição por desenvolvedor</h3>
+          <div class="section-sub">03 / Time · cards atribuídos vs. dev-done</div>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:#4BA539"></span>Dev concluído</span>
+          <span class="legend-item"><span class="swatch" style="background:#B8C0CE"></span>Em desenvolvimento</span>
+        </div>
+      </div>
+
+      <!--
+        Cada barra ocupa 100% da carga do próprio dev.
+        Verde = % dev-done · Amarelo = % em QA · Cinza = % em dev · Vermelho = % despriorizado.
+
+        Ana S.   — 4 cards (4 done) = 100%
+        Bruno C. — 4 cards (3 done, 1 em QA) = 75%
+        Carla R. — 3 cards (3 done) = 100%
+        Diego M. — 3 cards (2 done, 1 desprio) = 67%
+      -->
+
+      <div class="dev-row" data-popover-id="ana" role="button" tabindex="0" aria-label="Detalhes de Ana S.">
+        <div>
+          <div class="dev-name">Ana S.</div>
+          <div class="dev-role">4 cards · 9 pts</div>
+        </div>
+        <div class="dev-bar">
+          <span class="seg seg-done"    style="left:0%; width:100%"></span>
+        </div>
+        <div class="dev-numbers">
+          <div class="pct">100%</div>
+          <div class="row1">4 / 4 cards</div>
+          <div class="row2">9 / 9 pts</div>
+        </div>
+      </div>
+
+      <div class="dev-row" data-popover-id="bruno" role="button" tabindex="0" aria-label="Detalhes de Bruno C.">
+        <div>
+          <div class="dev-name">Bruno C.</div>
+          <div class="dev-role">4 cards · 7 pts</div>
+        </div>
+        <div class="dev-bar">
+          <span class="seg seg-done"    style="left:0%; width:75%"></span>
+          <span class="seg seg-pending" style="left:75%; width:25%"></span>
+        </div>
+        <div class="dev-numbers">
+          <div class="pct">75%</div>
+          <div class="row1">3 / 4 cards</div>
+          <div class="row2">4 / 7 pts</div>
+        </div>
+      </div>
+
+      <div class="dev-row" data-popover-id="carla" role="button" tabindex="0" aria-label="Detalhes de Carla R.">
+        <div>
+          <div class="dev-name">Carla R.</div>
+          <div class="dev-role">3 cards · 8 pts</div>
+        </div>
+        <div class="dev-bar">
+          <span class="seg seg-done"    style="left:0%; width:100%"></span>
+        </div>
+        <div class="dev-numbers">
+          <div class="pct">100%</div>
+          <div class="row1">3 / 3 cards</div>
+          <div class="row2">8 / 8 pts</div>
+        </div>
+      </div>
+
+      <div class="dev-row" data-popover-id="diego" role="button" tabindex="0" aria-label="Detalhes de Diego M.">
+        <div>
+          <div class="dev-name">Diego M.</div>
+          <div class="dev-role">3 cards · 10 pts</div>
+        </div>
+        <div class="dev-bar">
+          <span class="seg seg-done"    style="left:0%; width:66.7%"></span>
+          <span class="seg seg-deprio"  style="left:66.7%; width:33.3%"></span>
+        </div>
+        <div class="dev-numbers">
+          <div class="pct">67%</div>
+          <div class="row1">2 / 3 cards</div>
+          <div class="row2">5 / 10 pts</div>
+        </div>
+      </div>
+
+      <!-- DESTAQUE: MÉTRICAS DO TIME -->
+      <div class="burndown-stats" style="grid-template-columns: repeat(4, 1fr); margin-top: 22px; padding-top: 18px;">
+        <div class="stat-block">
+          <div class="stat-label">Time</div>
+          <div class="stat-value">4 devs</div>
+          <div class="stat-hint">14 cards · 34 pts atribuídos</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-label">Velocidade</div>
+          <div class="stat-value">26 pts</div>
+          <div class="stat-hint">entregues nesta sprint</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-label">Throughput</div>
+          <div class="stat-value">12 cards</div>
+          <div class="stat-hint">dev-done · ≈ 1,1 / dia útil</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-label">Distribuição</div>
+          <div class="stat-value">3–4 cards</div>
+          <div class="stat-hint">por dev · σ 0,5 (equilibrada)</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px; padding: 12px 16px; background: rgba(75, 165, 57, 0.08); border-left: 3px solid var(--cpfl-green); border-radius: 4px; font-size: 12px; line-height: 1.5; color: var(--ink-2);">
+        <strong style="color: #2D6024;">Sprint saudável:</strong> 86% dos cards trabalhados foram entregues, distribuição equilibrada entre os 4 devs (σ 0,5) e velocity próxima da capacidade real do time. Pequena alteração de escopo (+2 cards adicionados) foi absorvida sem comprometer o plano, e a despriorização do PROJ-104 (5 pts) foi decisão consciente — bom sinal de gestão ativa de capacity.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PLANEJADO X REALIZADO ===== -->
+  <section class="section">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h3 class="section-title">Planejado x realizado</h3>
+          <div class="section-sub">04 / O que foi acordado · o que veio de fora · o que entregamos</div>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:#4BA539"></span>Entregue (dev-done)</span>
+          <span class="legend-item"><span class="swatch" style="background:#B8C0CE"></span>Não entregue</span>
+        </div>
+      </div>
+
+      <!-- CORPO: 2 COLUNAS -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px;">
+
+        <!-- ============ COLUNA ESQUERDA: PLANEJADO ============ -->
+        <div style="border: 1px solid var(--line); border-radius: var(--radius-m); padding: 18px; background: linear-gradient(180deg, rgba(0,61,122,0.02) 0%, transparent 60%);">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 2px solid var(--cpfl-blue); margin-bottom: 14px;">
+            <div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cpfl-blue);">Planejado</div>
+              <div style="font-size: 18px; font-weight: 700; color: var(--cpfl-blue-deep); margin-top: 2px;">11 cards · 30 pts</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 22px; font-weight: 700; color: var(--cpfl-blue-deep); line-height: 1;">82%</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-3); margin-top: 2px;">9 / 11 entregues · 1 desprio</div>
+            </div>
+          </div>
+
+          <!-- Onboarding de Clientes -->
+          <div style="margin-bottom: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
+              <div style="font-size: 12px; font-weight: 700; color: var(--cpfl-blue-deep);">Onboarding de Clientes</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; color: var(--cpfl-green);">3 / 3 · 9 / 9 pts</div>
+            </div>
+            <div style="display: flex; height: 4px; gap: 2px; margin-bottom: 8px;">
+              <div style="flex: 1; background: #4BA539; border-radius: 2px;"></div>
+            </div>
+            <div style="font-size: 11px;">
+              <div style="display: flex; justify-content: space-between; padding: 3px 0;">
+                <span><span style="color: var(--cpfl-green); font-weight: 700;">✓</span> <span class="mono" style="color: var(--cpfl-blue);">PROJ-101</span> Cadastro de cliente</span>
+                <span class="mono" style="color: var(--ink-3);">3</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 3px 0;">
+                <span><span style="color: var(--cpfl-green); font-weight: 700;">✓</span> <span class="mono" style="color: var(--cpfl-blue);">PROJ-102</span> Validação de documentos</span>
+                <span class="mono" style="color: var(--ink-3);">3</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 3px 0;">
+                <span><span style="color: var(--cpfl-green); font-weight: 700;">✓</span> <span class="mono" style="color: var(--cpfl-blue);">PROJ-103</span> Confirmação por e-mail</span>
+                <span class="mono" style="color: var(--ink-3);">3</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Relatórios Financeiros -->
+          <div style="margin-bottom: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
+              <div style="font-size: 12px; font-weight: 700; color: var(--cpfl-blue-deep);">Relatórios Financeiros</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; color: var(--ink-2);">2 / 3 · 3 / 8 pts · 1 desprio</div>
+            </div>
+            <div style="display: flex; height: 4px; gap: 2px; margin-bottom: 8px;">
+              <div style="flex: 3; background: #4BA539; border-radius: 2px;"></div>
+              <div style="flex: 5; background: #D8262F; border-radius: 2px;"></div>
+            </div>
+            <div style="font-size: 11px;">
+              <div style="display: flex; justify-content: space-between; padding: 3px 0;">
+                <span><span style="color: #D8262F; font-weight: 700;">✗</span> <span class="mono" style="color: var(--cpfl-blue);">PROJ-104</span> Refatoração engine <span style="color: #D8262F; font-size: 9px;">(despriorizado · próximo sprint)</span></span>
+                <span class="mono" style="color: var(--ink-3);">5</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 3px 0;">
+                <span><span style="color: var(--cpfl-green); font-weight: 700;">✓</span> <span class="mono" style="color: var(--cpfl-blue);">PROJ-105</span> Exportação CSV</span>
+                <span class="mono" style="color: var(--ink-3);">2</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 3px 0;">
+                <span><span style="color: var(--cpfl-green); font-weight: 700;">✓</span> <span class="mono" style="color: var(--cpfl-blue);">PROJ-106</span> Filtros avançados</span>
+                <span class="mono" style="color: var(--ink-3);">1</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notificações Push -->
+          <div style="margin-bottom: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
+              <div style="font-size: 12px; font-weight: 700; color: var(--cpfl-blue-deep);">Notificações Push</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; color: var(--cpfl-green);">3 / 3 · 8 / 8 pts</div>
+            </div>
+            <div style="display: flex; height: 4px; gap: 2px; margin-bottom: 8px;">
+              <div style="flex: 1; background: #4BA539; border-radius: 2px;"></div>
+            </div>
+            <div style="font-size: 11px;">
+              <div style="display: flex; justify-content: space-between; padding: 3px 0;">
+                <span><span style="color: var(--cpfl-green); font-weight: 700;">✓</span> <span class="mono" style="color: var(--cpfl-blue);">PROJ-107</span> Servidor de mensageria</span>
+                <span class="mono" style="color: var(--ink-3);">3</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 3px 0;">
+                <span><span style="color: var(--cpfl-green); font-weight: 700;">✓</span> <span class="mono" style="color: var(--cpfl-blue);">PROJ-108</span> Templates de notificação</span>
+                <span class="mono" style="color: var(--ink-3);">3</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 3px 0;">
+                <span><span style="color: var(--cpfl-green); font-weight: 700;">✓</span> <span class="mono" style="color: var(--cpfl-blue);">PROJ-109</span> Painel admin de notificações</span>
+                <span class="mono" style="color: var(--ink-3);">2</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sustentação -->
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
+              <div style="font-size: 12px; font-weight: 700; color: var(--cpfl-blue-deep);">Sustentação</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; color: var(--ink-2);">1 / 2 · 2 / 5 pts · 1 em QA</div>
+            </div>
+            <div style="display: flex; height: 4px; gap: 2px; margin-bottom: 8px;">
+              <div style="flex: 2; background: #4BA539; border-radius: 2px;"></div>
+              <div style="flex: 3; background: #F5B800; border-radius: 2px;"></div>
+            </div>
+            <div style="font-size: 11px;">
+              <div style="display: flex; justify-content: space-between; padding: 3px 0;">
+                <span><span style="color: var(--ink-4);">○</span> <span class="mono" style="color: var(--cpfl-blue);">PROJ-110</span> Bug crítico login <span style="color: #8C5E00; font-size: 9px;">(em QA dev)</span></span>
+                <span class="mono" style="color: var(--ink-3);">3</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 3px 0;">
+                <span><span style="color: var(--cpfl-green); font-weight: 700;">✓</span> <span class="mono" style="color: var(--cpfl-blue);">PROJ-111</span> Ajuste dashboard</span>
+                <span class="mono" style="color: var(--ink-3);">2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ COLUNA DIREITA: FORA DO ESCOPO ============ -->
+        <div style="border: 1px solid var(--line); border-radius: var(--radius-m); padding: 18px; background: linear-gradient(180deg, rgba(245,184,0,0.04) 0%, transparent 60%);">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 2px solid var(--cpfl-yellow); margin-bottom: 14px;">
+            <div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #8C5E00;">Fora do escopo</div>
+              <div style="font-size: 18px; font-weight: 700; color: var(--cpfl-blue-deep); margin-top: 2px;">3 cards <span style="font-size: 12px; font-weight: 500; color: var(--ink-3);">· entraram durante a sprint</span></div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 22px; font-weight: 700; color: var(--cpfl-blue-deep); line-height: 1;">100%</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-3); margin-top: 2px;">3 / 3 entregues</div>
+            </div>
+          </div>
+
+          <!-- Adicionado novo -->
+          <div style="margin-bottom: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
+              <div style="font-size: 12px; font-weight: 700; color: var(--cpfl-blue-deep);">Adicionado novo <span style="font-weight: 500; color: var(--ink-3); font-size: 10px;">scope creep gerenciado</span></div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; color: var(--cpfl-green);">2 / 2 · 100%</div>
+            </div>
+            <div style="display: flex; height: 4px; gap: 2px; margin-bottom: 8px;">
+              <div style="flex: 1; background: #4BA539; border-radius: 2px;"></div>
+            </div>
+            <div style="font-size: 11px;">
+              <div style="display: flex; justify-content: space-between; padding: 3px 0;">
+                <span><span style="color: var(--cpfl-green); font-weight: 700;">✓</span> <span class="mono" style="color: var(--cpfl-blue);">PROJ-112</span> Hot-fix integração <span style="color: var(--ink-4); font-size: 9px;">(D6)</span></span>
+                <span class="mono" style="color: var(--ink-3);">2</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 3px 0;">
+                <span><span style="color: var(--cpfl-green); font-weight: 700;">✓</span> <span class="mono" style="color: var(--cpfl-blue);">PROJ-113</span> Ajuste relatório executivo <span style="color: var(--ink-4); font-size: 9px;">(D7)</span></span>
+                <span class="mono" style="color: var(--ink-3);">2</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Retorno de ajuste -->
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
+              <div style="font-size: 12px; font-weight: 700; color: var(--cpfl-blue-deep);">Retorno de ajuste <span style="font-weight: 500; color: var(--ink-3); font-size: 10px;">rework da sprint anterior</span></div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; color: var(--cpfl-green);">1 / 1 · 100%</div>
+            </div>
+            <div style="display: flex; height: 4px; gap: 2px; margin-bottom: 8px;">
+              <div style="flex: 1; background: #4BA539; border-radius: 2px;"></div>
+            </div>
+            <div style="font-size: 11px;">
+              <div style="display: flex; justify-content: space-between; padding: 3px 0;">
+                <span><span style="color: var(--cpfl-green); font-weight: 700;">✓</span> <span class="mono" style="color: var(--cpfl-blue);">PROJ-098</span> Validação cadastro <span style="color: var(--ink-4); font-size: 9px;">(reaberto na sprint anterior)</span></span>
+                <span class="mono" style="color: var(--ink-3);">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INSIGHT FINAL -->
+      <div style="margin-top: 20px; padding: 18px 22px; background: var(--cpfl-blue-deep); color: white; border-radius: var(--radius-m);">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cpfl-yellow); margin-bottom: 10px;">▸ Leitura</div>
+
+        <div style="font-size: 14px; line-height: 1.55;">
+          Sprint saudável: <strong style="color: var(--cpfl-yellow);">82% do planejado entregue</strong> (9 de 11) e <strong style="color: var(--cpfl-yellow);">100% dos cards fora do escopo absorvidos</strong> (3 de 3). Time entregou <strong style="color: var(--cpfl-yellow);">12 cards · 26 pts</strong> de forma distribuída e consistente, com burndown próximo do ideal.
+        </div>
+
+        <div style="font-size: 13px; line-height: 1.6; margin-top: 14px; color: rgba(255,255,255,0.9);">
+          O que funcionou bem:
+        </div>
+
+        <div style="font-size: 13px; line-height: 1.55; margin-top: 8px; padding-left: 12px; border-left: 2px solid rgba(245, 184, 0, 0.4); color: rgba(255,255,255,0.92);">
+          <div style="margin-bottom: 6px;"><strong style="color: white;">✓ 2 iniciativas fechadas completas</strong> — Onboarding (3/3) e Notificações Push (3/3). Sinal de bom dimensionamento e foco do time.</div>
+          <div style="margin-bottom: 6px;"><strong style="color: white;">✓ Despriorização consciente</strong> — PROJ-104 (5 pts, refatoração engine) foi removido quando time absorveu hot-fix de integração. Em vez de absorver tudo e entregar quebrado, o time gerenciou capacity ativamente.</div>
+          <div><strong style="color: white;">✓ Distribuição equilibrada</strong> — 3 a 4 cards por dev (σ 0,5), sem concentração de carga. Velocity de 26 pts é representativa da capacidade real.</div>
+        </div>
+
+        <div style="font-size: 13px; line-height: 1.6; margin-top: 14px; color: rgba(255,255,255,0.9);">
+          Pontos de atenção pra próxima sprint:
+        </div>
+
+        <div style="font-size: 13px; line-height: 1.55; margin-top: 8px; padding-left: 12px; border-left: 2px solid rgba(216, 38, 47, 0.4); color: rgba(255,255,255,0.92);">
+          <div><strong style="color: white;">⚠ PROJ-110 em QA</strong> — bug crítico de login ainda em revisão dev. Garantir fechamento no início da próxima sprint pra não virar carry-over crônico.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== RISCOS + THROUGHPUT ===== -->
+  <section class="section" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+
+    <!-- RISCOS -->
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h3 class="section-title">Riscos &amp; ruído</h3>
+          <div class="section-sub">05 / Sinais para a retro</div>
+        </div>
+      </div>
+      <div class="risk-list">
+        <div class="risk-item">
+          <span class="label-wrap"><span class="severity-bar med"></span>Card em QA dev (sustentação)</span>
+          <span class="num">1</span>
+        </div>
+        <div class="risk-item">
+          <span class="label-wrap"><span class="severity-bar med"></span>Despriorizado (próxima sprint)</span>
+          <span class="num">1</span>
+        </div>
+        <div class="risk-item">
+          <span class="label-wrap"><span class="severity-bar low"></span>Adicionados durante a sprint</span>
+          <span class="num">2</span>
+        </div>
+        <div class="risk-item">
+          <span class="label-wrap"><span class="severity-bar low"></span>Retorno de ajuste (rework)</span>
+          <span class="num">1</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- THROUGHPUT DIÁRIO -->
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h3 class="section-title">Throughput</h3>
+          <div class="section-sub">06 / Cards dev-done por dia</div>
+        </div>
+      </div>
+
+      <!--
+        Dev-done por dia (Sprint 24):
+        05/05 (ter) D0 - 0 (sprint start)
+        06/05 (qua) D1 - 1 (PROJ-101)
+        07/05 (qui) D2 - 1 (PROJ-102)
+        08/05 (sex) D3 - 1 (PROJ-107)
+        09-10/05 (sáb/dom) FDS
+        11/05 (seg) D6 - 2 (PROJ-108, PROJ-105) · +1 add (PROJ-112)
+        12/05 (ter) D7 - 1 (PROJ-106) · +1 add (PROJ-113)
+        13/05 (qua) D8 - 1 (PROJ-103) · -1 desprio (PROJ-104)
+        14/05 (qui) D9 - 3 (PROJ-109, PROJ-113, PROJ-098)
+        15/05 (sex) D10 - 2 (PROJ-111, PROJ-112)
+        16-17/05 (sáb/dom) FDS
+        18/05 (seg) D13 - 0
+        19/05 (ter) D14 - 0 (sprint ends, PROJ-110 em QA)
+        Total: 12 cards
+      -->
+      <div class="throughput-wrap">
+        <div class="throughput-day" style="opacity: 0.6">
+          <div class="throughput-date">05/05 TER</div>
+          <div class="throughput-bar"></div>
+          <div class="throughput-count">—</div>
+        </div>
+        <div class="throughput-day">
+          <div class="throughput-date">06/05 QUA</div>
+          <div class="throughput-bar"><span class="dot"></span></div>
+          <div class="throughput-count">1</div>
+        </div>
+        <div class="throughput-day">
+          <div class="throughput-date">07/05 QUI</div>
+          <div class="throughput-bar"><span class="dot"></span></div>
+          <div class="throughput-count">1</div>
+        </div>
+        <div class="throughput-day">
+          <div class="throughput-date">08/05 SEX</div>
+          <div class="throughput-bar"><span class="dot"></span></div>
+          <div class="throughput-count">1</div>
+        </div>
+        <div class="throughput-day" style="opacity: 0.5">
+          <div class="throughput-date">09-10 <span class="day-tag tag-fds">Fim de semana</span></div>
+          <div class="throughput-bar"></div>
+          <div class="throughput-count">—</div>
+        </div>
+        <div class="throughput-day">
+          <div class="throughput-date">11/05 SEG</div>
+          <div class="throughput-bar"><span class="dot"></span><span class="dot"></span></div>
+          <div class="throughput-count">2</div>
+        </div>
+        <div class="throughput-day">
+          <div class="throughput-date">12/05 TER</div>
+          <div class="throughput-bar"><span class="dot"></span></div>
+          <div class="throughput-count">1</div>
+        </div>
+        <div class="throughput-day">
+          <div class="throughput-date">13/05 QUA</div>
+          <div class="throughput-bar"><span class="dot"></span></div>
+          <div class="throughput-count">1</div>
+        </div>
+        <div class="throughput-day">
+          <div class="throughput-date">14/05 QUI</div>
+          <div class="throughput-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="throughput-count">3</div>
+        </div>
+        <div class="throughput-day">
+          <div class="throughput-date">15/05 SEX</div>
+          <div class="throughput-bar"><span class="dot"></span><span class="dot"></span></div>
+          <div class="throughput-count">2</div>
+        </div>
+        <div class="throughput-day" style="opacity: 0.5">
+          <div class="throughput-date">16-17 <span class="day-tag tag-fds">Fim de semana</span></div>
+          <div class="throughput-bar"></div>
+          <div class="throughput-count">—</div>
+        </div>
+        <div class="throughput-day" style="opacity: 0.6">
+          <div class="throughput-date">18/05 SEG</div>
+          <div class="throughput-bar"></div>
+          <div class="throughput-count">—</div>
+        </div>
+        <div class="throughput-day" style="opacity: 0.6">
+          <div class="throughput-date">19/05 TER</div>
+          <div class="throughput-bar"></div>
+          <div class="throughput-count">—</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-2); font-size: 12px; color: var(--ink-3); line-height: 1.5;">
+        <strong style="color: var(--ink-2);">9 dias com entrega · 2 dias úteis sem entrega.</strong> Ritmo regular de 1 card/dia útil, com pico em 14/05 (3 cards) no meio da sprint. Última semana sem entregas — esperado, pois carga restante (1 card em QA) já era pequena.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HIGHLIGHTS PARA REVIEW ===== -->
+  <section class="highlights">
+    <div class="section-header">
+      <div>
+        <h3 class="section-title">Destaques para a retro</h3>
+        <div class="section-sub">07 / Sprint 24 · 3 itens de discussão</div>
+      </div>
+    </div>
+    <div class="highlight-grid">
+      <div class="highlight-item h-win">
+        <div class="h-label">▸ Conquista — Sprint equilibrada</div>
+        <div class="h-text">Time entregou <strong>12 de 14 cards trabalhados</strong> com distribuição balanceada (3-4 cards por dev) e ritmo regular de 1 card/dia útil. Onboarding (3/3) e Notificações Push (3/3) fecharam completas, mostrando bom alinhamento de iniciativas.</div>
+      </div>
+      <div class="highlight-item h-win">
+        <div class="h-label">▸ Conquista — Capacity-awareness</div>
+        <div class="h-text">Time absorveu 2 cards urgentes (hot-fix integração + ajuste relatório) durante a sprint sem comprometer a entrega, despriorizando conscientemente PROJ-104 (refatoração engine · 5 pts) que foi pra próxima sprint. Boa gestão ativa de escopo em vez de absorver tudo e entregar quebrado.</div>
+      </div>
+      <div class="highlight-item h-risk">
+        <div class="h-label">▸ Atenção — PROJ-110 em QA</div>
+        <div class="h-text">Único card pendente da sprint (bug crítico login · 3 pts) ficou em revisão de QA dev no fechamento. Garantir destrava no início da próxima sprint pra não virar carry-over crônico.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GLOSSÁRIO ===== -->
+  <section class="section" style="margin-top: 28px;">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h3 class="section-title">Glossário</h3>
+          <div class="section-sub">08 / Termos usados neste relatório</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 16px;">
+
+        <!-- ============ CATEGORIAS DE CARDS ============ -->
+        <div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cpfl-blue); padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--line);">Categorias de cards</div>
+
+          <div style="margin-bottom: 14px;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--cpfl-blue-deep); margin-bottom: 4px;">Planejado</div>
+            <div style="font-size: 12px; color: var(--ink-2); line-height: 1.5;">Card formalmente listado no planning da sprint, com responsável e estimativa acordados antes do início.</div>
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--cpfl-blue-deep); margin-bottom: 4px;">Adicionado novo <span style="font-weight: 500; color: var(--ink-3); font-size: 10px;">scope creep</span></div>
+            <div style="font-size: 12px; color: var(--ink-2); line-height: 1.5;">Card que entrou pela primeira vez na sprint depois do início. Indica pressão por demandas não previstas no planejamento.</div>
+          </div>
+
+          <div>
+            <div style="font-size: 13px; font-weight: 700; color: var(--cpfl-blue-deep); margin-bottom: 4px;">Retorno de ajuste <span style="font-weight: 500; color: var(--ink-3); font-size: 10px;">rework</span></div>
+            <div style="font-size: 12px; color: var(--ink-2); line-height: 1.5;">Card que já tinha sido marcado como concluído em sprint anterior e foi reaberto durante a sprint atual. Sinaliza necessidade de revisitar o "feito" anterior.</div>
+          </div>
+        </div>
+
+        <!-- ============ ESTADOS FINAIS ============ -->
+        <div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cpfl-blue); padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--line);">Estados finais</div>
+
+          <div style="margin-bottom: 14px;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--cpfl-blue-deep); margin-bottom: 4px;">Concluído <span style="font-weight: 500; color: var(--ink-3); font-size: 10px;">dev-done</span></div>
+            <div style="font-size: 12px; color: var(--ink-2); line-height: 1.5;">Card com desenvolvimento finalizado e disponível para homologação. Não significa que está em produção — só que dev terminou.</div>
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--cpfl-blue-deep); margin-bottom: 4px;">Em revisão · QA dev</div>
+            <div style="font-size: 12px; color: var(--ink-2); line-height: 1.5;">Card cujo dev terminou mas ainda está em revisão técnica/QA interno da equipe de desenvolvimento. Ainda não disponibilizado para homologação.</div>
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--cpfl-blue-deep); margin-bottom: 4px;">Em desenvolvimento</div>
+            <div style="font-size: 12px; color: var(--ink-2); line-height: 1.5;">Card ativo no momento do fechamento da sprint — dev ainda em curso. Tende a virar carry-over para a próxima sprint.</div>
+          </div>
+
+          <div>
+            <div style="font-size: 13px; font-weight: 700; color: var(--cpfl-blue-deep); margin-bottom: 4px;">Despriorizado</div>
+            <div style="font-size: 12px; color: var(--ink-2); line-height: 1.5;">Card removido conscientemente da sprint durante o ciclo (não por falha, mas por decisão de capacity). Volta pro backlog ou move-se para próxima sprint.</div>
+          </div>
+        </div>
+
+        <!-- ============ MÉTRICAS ============ -->
+        <div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cpfl-blue); padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--line);">Métricas</div>
+
+          <div style="margin-bottom: 14px;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--cpfl-blue-deep); margin-bottom: 4px;">Burndown</div>
+            <div style="font-size: 12px; color: var(--ink-2); line-height: 1.5;">Gráfico de pontos restantes ao longo da sprint. A linha ideal mostra o ritmo necessário, a real mostra o realizado, a amarela mostra mudanças de escopo.</div>
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--cpfl-blue-deep); margin-bottom: 4px;">Velocidade <span style="font-weight: 500; color: var(--ink-3); font-size: 10px;">velocity</span></div>
+            <div style="font-size: 12px; color: var(--ink-2); line-height: 1.5;">Total de pontos efetivamente entregues (dev-done) na sprint. Referência para planejamento da próxima — usar média das últimas 3 sprints.</div>
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--cpfl-blue-deep); margin-bottom: 4px;">Throughput</div>
+            <div style="font-size: 12px; color: var(--ink-2); line-height: 1.5;">Quantidade de cards dev-done por dia. Mostra a distribuição da entrega ao longo da sprint — picos ou silêncios revelam padrões de fluxo.</div>
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--cpfl-blue-deep); margin-bottom: 4px;">Story Points <span style="font-weight: 500; color: var(--ink-3); font-size: 10px;">pts</span></div>
+            <div style="font-size: 12px; color: var(--ink-2); line-height: 1.5;">Unidade de estimativa de esforço relativo. Um card de 3 pts é "três vezes maior" que um de 1 pt — não tem relação direta com horas.</div>
+          </div>
+
+          <div>
+            <div style="font-size: 13px; font-weight: 700; color: var(--cpfl-blue-deep); margin-bottom: 4px;">σ <span style="font-weight: 500; color: var(--ink-3); font-size: 10px;">desvio padrão</span></div>
+            <div style="font-size: 12px; color: var(--ink-2); line-height: 1.5;">Mede quanto a distribuição de cards varia entre os devs. Quanto menor, mais equilibrada a divisão no time.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div>Produto · Sprint 24 · template de modelo</div>
+    <div>4 contribuidores · 14 cards · 12 entregues · 26 / 34 pts</div>
+  </footer>
+
+</div>
+
+<!-- ===== POPOVER DO BURNDOWN ===== -->
+<div id="bd-popover" class="bd-popover" hidden>
+  <button class="bd-popover-close" aria-label="Fechar">×</button>
+  <div class="bd-popover-body"></div>
+</div>
+
+<!-- Conteúdo dos marcos (hidden, lido pelo JS) -->
+<div class="bd-marker-contents" hidden>
+
+  <div data-id="d0">
+    <div class="bd-tt-head">05/05 · D0 — Início da sprint</div>
+    <div class="bd-tt-line">Escopo inicial: <strong>30 pts em 11 cards</strong></div>
+    <div class="bd-tt-section">Composição do plano</div>
+    <div class="bd-tt-event">3 iniciativas (Onboarding · Relatórios · Notificações) = 9 cards · 25 pts</div>
+    <div class="bd-tt-event">Sustentação = 2 cards · 5 pts</div>
+    <div class="bd-tt-foot">Sprint começa com plano enxuto e bem distribuído entre 4 devs.</div>
+  </div>
+
+  <div data-id="d7">
+    <div class="bd-tt-head"><span class="bd-tt-warn">⚠</span> 12/05 · D7 — Alteração de escopo</div>
+    <div class="bd-tt-line">19 pts restantes · escopo cresceu pra 34 pts</div>
+    <div class="bd-tt-section">Eventos D6/D7</div>
+    <div class="bd-tt-event">D6: PROJ-112 Hot-fix integração adicionado <strong>(+2 pts)</strong></div>
+    <div class="bd-tt-event">D7: PROJ-113 Ajuste relatório executivo adicionado <strong>(+2 pts)</strong></div>
+    <div class="bd-tt-foot">Demanda urgente entrou no sprint. Linha real fica brevemente acima da ideal — primeiro sinal de pressão no plano.</div>
+  </div>
+
+  <div data-id="d8">
+    <div class="bd-tt-head"><span class="bd-tt-warn">⚠</span> 13/05 · D8 — Despriorização</div>
+    <div class="bd-tt-line">11 pts restantes · -5 pts removidos do escopo</div>
+    <div class="bd-tt-section">Decisão consciente do time</div>
+    <div class="bd-tt-event">PROJ-104 Refatoração engine despriorizado <strong>(-5 pts)</strong> → vai pra próxima sprint</div>
+    <div class="bd-tt-event">PROJ-103 Confirmação por e-mail concluído <strong>(+3 pts)</strong></div>
+    <div class="bd-tt-foot">Para absorver os 2 hot-fixes urgentes sem comprometer qualidade, time despriorizou o maior card da sprint. Boa prática de capacity-awareness.</div>
+  </div>
+
+  <div data-id="d10">
+    <div class="bd-tt-head"><span class="bd-tt-win">★</span> 15/05 · D10 — Encerramento de entregas</div>
+    <div class="bd-tt-line">3 pts restantes · <strong>2 cards entregues hoje</strong></div>
+    <div class="bd-tt-section">Sprint praticamente fechada</div>
+    <div class="bd-tt-event">PROJ-111 Ajuste dashboard <strong>(+2 pts)</strong></div>
+    <div class="bd-tt-event">PROJ-112 Hot-fix integração <strong>(+2 pts)</strong></div>
+    <div class="bd-tt-foot">Time termina o trabalho ativo no D10, restando apenas PROJ-110 em revisão de QA dev (3 pts). Resultado final: <strong>26 pts entregues · 12 cards</strong>.</div>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  const popover = document.getElementById('bd-popover');
+  const body = popover.querySelector('.bd-popover-body');
+  const closeBtn = popover.querySelector('.bd-popover-close');
+  const markers = document.querySelectorAll('.burndown-marker');
+  const contents = document.querySelector('.bd-marker-contents');
+
+  let activeMarker = null;
+  let isPinned = false;
+  let hideTimeoutId = null;
+
+  function getContent(id) {
+    const el = contents.querySelector(`[data-id="${id}"]`);
+    return el ? el.innerHTML : '';
+  }
+
+  function positionPopover(marker) {
+    const markerRect = marker.getBoundingClientRect();
+    const popRect = popover.getBoundingClientRect();
+    const viewW = document.documentElement.clientWidth;
+    const scrollY = window.scrollY || document.documentElement.scrollTop;
+    const scrollX = window.scrollX || document.documentElement.scrollLeft;
+
+    const markerCenterX = markerRect.left + scrollX + markerRect.width / 2;
+    const markerTopY = markerRect.top + scrollY;
+    const markerBottomY = markerRect.bottom + scrollY;
+
+    let left = markerCenterX - popRect.width / 2;
+    let top = markerTopY - popRect.height - 14;
+    let arrow = 'bottom';
+
+    if (left < scrollX + 16) left = scrollX + 16;
+    if (left + popRect.width > scrollX + viewW - 16) {
+      left = scrollX + viewW - popRect.width - 16;
+    }
+    if (top < scrollY + 16) {
+      top = markerBottomY + 14;
+      arrow = 'top';
+    }
+
+    const arrowX = markerCenterX - left;
+    popover.style.setProperty('--arrow-x', arrowX + 'px');
+    popover.dataset.arrow = arrow;
+    popover.style.left = left + 'px';
+    popover.style.top = top + 'px';
+  }
+
+  function showPopover(marker, pinned) {
+    cancelHide();
+
+    const contentId = marker.dataset.contentId;
+    const html = getContent(contentId);
+    if (!html) return;
+
+    body.innerHTML = html;
+
+    // Limpa estado de marker anterior
+    markers.forEach(m => m.classList.remove('active'));
+    marker.classList.add('active');
+
+    activeMarker = marker;
+    isPinned = pinned;
+
+    // Mostra (com posição inicial fora da tela pra medir)
+    popover.removeAttribute('hidden');
+    popover.style.left = '-9999px';
+    popover.style.top = '-9999px';
+    // Reposiciona após o navegador medir
+    requestAnimationFrame(() => positionPopover(marker));
+  }
+
+  function hidePopover() {
+    cancelHide();
+    popover.setAttribute('hidden', '');
+    markers.forEach(m => m.classList.remove('active'));
+    activeMarker = null;
+    isPinned = false;
+  }
+
+  function scheduleHide() {
+    cancelHide();
+    hideTimeoutId = setTimeout(() => {
+      if (!isPinned) hidePopover();
+    }, 220);
+  }
+
+  function cancelHide() {
+    if (hideTimeoutId) {
+      clearTimeout(hideTimeoutId);
+      hideTimeoutId = null;
+    }
+  }
+
+  markers.forEach(marker => {
+    marker.addEventListener('mouseenter', () => {
+      // Se está pinado em qualquer marker, hover não muda nada
+      if (isPinned) return;
+      showPopover(marker, false);
+    });
+
+    marker.addEventListener('mouseleave', () => {
+      // Se está pinado, mouseleave não esconde
+      if (isPinned) return;
+      scheduleHide();
+    });
+
+    marker.addEventListener('click', (e) => {
+      e.stopPropagation();
+      // Click no mesmo marker pinado → desafixa
+      if (isPinned && activeMarker === marker) {
+        hidePopover();
+      } else {
+        showPopover(marker, true);
+      }
+    });
+
+    // Suporte a teclado (Enter/Espaço)
+    marker.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (isPinned && activeMarker === marker) {
+          hidePopover();
+        } else {
+          showPopover(marker, true);
+        }
+      }
+    });
+  });
+
+  // Mouse sobre o popover (durante hover) cancela o hide
+  popover.addEventListener('mouseenter', () => {
+    if (!isPinned) cancelHide();
+  });
+  popover.addEventListener('mouseleave', () => {
+    if (!isPinned) scheduleHide();
+  });
+
+  closeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    hidePopover();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#bd-popover') || e.target.closest('.burndown-marker')) return;
+    hidePopover();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hidePopover();
+  });
+
+  window.addEventListener('resize', hidePopover);
+  window.addEventListener('scroll', () => {
+    if (activeMarker) positionPopover(activeMarker);
+  }, { passive: true });
+})();
+</script>
+
+<!-- ===== POPOVER DOS DEVS ===== -->
+<div id="dev-popover" class="bd-popover" hidden>
+  <button class="bd-popover-close" aria-label="Fechar">×</button>
+  <div class="bd-popover-body"></div>
+</div>
+
+<!-- Conteúdo de cada dev (hidden, lido pelo JS) -->
+<div class="dev-popover-contents" hidden>
+
+  <div data-id="ana">
+    <div class="bd-tt-head">Ana S.</div>
+    <div class="bd-tt-line">Carga total: <strong>4 cards · 9 pts</strong></div>
+    <div class="bd-tt-line"><strong style="color: var(--cpfl-blue-deep); font-size: 16px;">100%</strong> concluído</div>
+    <div class="bd-tt-section">Entregues — 4 cards · 9 pts</div>
+    <div class="dev-card-line"><span class="card-info"><span class="check-done">✓</span><span class="num">PROJ-101</span><span class="name">Cadastro de cliente</span></span><span class="dev-status-pill status-concluido">Concluído</span></div>
+    <div class="dev-card-line"><span class="card-info"><span class="check-done">✓</span><span class="num">PROJ-105</span><span class="name">Exportação CSV de relatórios</span></span><span class="dev-status-pill status-concluido">Concluído</span></div>
+    <div class="dev-card-line"><span class="card-info"><span class="check-done">✓</span><span class="num">PROJ-109</span><span class="name">Painel admin de notificações</span></span><span class="dev-status-pill status-concluido">Concluído</span></div>
+    <div class="dev-card-line"><span class="card-info"><span class="check-done">✓</span><span class="num">PROJ-113</span><span class="name">Ajuste relatório executivo (add)</span></span><span class="dev-status-pill status-concluido">Concluído</span></div>
+    <div class="bd-tt-foot">Sprint impecável — 100% das atribuições entregues, incluindo card adicionado durante o sprint.</div>
+  </div>
+
+  <div data-id="bruno">
+    <div class="bd-tt-head">Bruno C.</div>
+    <div class="bd-tt-line">Carga total: <strong>4 cards · 7 pts</strong></div>
+    <div class="bd-tt-line"><strong style="color: var(--cpfl-blue-deep); font-size: 16px;">75%</strong> concluído</div>
+    <div class="bd-tt-section">Entregues — 3 cards · 4 pts</div>
+    <div class="dev-card-line"><span class="card-info"><span class="check-done">✓</span><span class="num">PROJ-102</span><span class="name">Validação de documentos</span></span><span class="dev-status-pill status-concluido">Concluído</span></div>
+    <div class="dev-card-line"><span class="card-info"><span class="check-done">✓</span><span class="num">PROJ-106</span><span class="name">Filtros avançados de relatório</span></span><span class="dev-status-pill status-concluido">Concluído</span></div>
+    <div class="dev-card-line"><span class="card-info"><span class="check-done">✓</span><span class="num">PROJ-098</span><span class="name">Validação cadastro (retorno)</span></span><span class="dev-status-pill status-concluido">Concluído</span></div>
+    <div class="bd-tt-section">Em desenvolvimento — 1 card · 3 pts</div>
+    <div class="dev-card-line"><span class="card-info"><span class="check-pending">○</span><span class="num">PROJ-110</span><span class="name">Bug crítico login</span></span><span class="dev-status-pill status-aguard-testes">Em revisão · QA dev</span></div>
+    <div class="bd-tt-foot">PROJ-110 aguardando QA dev — único pendente no sprint.</div>
+  </div>
+
+  <div data-id="carla">
+    <div class="bd-tt-head">Carla R.</div>
+    <div class="bd-tt-line">Carga total: <strong>3 cards · 8 pts</strong></div>
+    <div class="bd-tt-line"><strong style="color: var(--cpfl-blue-deep); font-size: 16px;">100%</strong> concluído</div>
+    <div class="bd-tt-section">Entregues — 3 cards · 8 pts</div>
+    <div class="dev-card-line"><span class="card-info"><span class="check-done">✓</span><span class="num">PROJ-103</span><span class="name">Confirmação por e-mail</span></span><span class="dev-status-pill status-concluido">Concluído</span></div>
+    <div class="dev-card-line"><span class="card-info"><span class="check-done">✓</span><span class="num">PROJ-107</span><span class="name">Servidor de mensageria</span></span><span class="dev-status-pill status-concluido">Concluído</span></div>
+    <div class="dev-card-line"><span class="card-info"><span class="check-done">✓</span><span class="num">PROJ-111</span><span class="name">Ajuste dashboard</span></span><span class="dev-status-pill status-concluido">Concluído</span></div>
+    <div class="bd-tt-foot">Sprint completa — 3 frentes diferentes (Onboarding, Notificações, Sustentação).</div>
+  </div>
+
+  <div data-id="diego">
+    <div class="bd-tt-head">Diego M.</div>
+    <div class="bd-tt-line">Carga total: <strong>3 cards · 10 pts</strong></div>
+    <div class="bd-tt-line"><strong style="color: var(--cpfl-blue-deep); font-size: 16px;">67%</strong> concluído</div>
+    <div class="bd-tt-section">Entregues — 2 cards · 5 pts</div>
+    <div class="dev-card-line"><span class="card-info"><span class="check-done">✓</span><span class="num">PROJ-108</span><span class="name">Templates de notificação</span></span><span class="dev-status-pill status-concluido">Concluído</span></div>
+    <div class="dev-card-line"><span class="card-info"><span class="check-done">✓</span><span class="num">PROJ-112</span><span class="name">Hot-fix integração (add)</span></span><span class="dev-status-pill status-concluido">Concluído</span></div>
+    <div class="bd-tt-section">Despriorizados — 1 card · 5 pts</div>
+    <div class="dev-card-line"><span class="card-info"><span class="check-deprio">✗</span><span class="num">PROJ-104</span><span class="name">Refatoração engine relatórios</span></span><span class="dev-status-pill status-despriorizado">Despriorizado</span></div>
+    <div class="bd-tt-foot">PROJ-104 (5 pts, maior card do sprint) foi despriorizado conscientemente quando time absorveu hot-fix de integração — decisão de capacity-awareness.</div>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  const popover = document.getElementById('dev-popover');
+  if (!popover) return;
+  const body = popover.querySelector('.bd-popover-body');
+  const closeBtn = popover.querySelector('.bd-popover-close');
+  const rows = document.querySelectorAll('.dev-row[data-popover-id]');
+  const contents = document.querySelector('.dev-popover-contents');
+
+  let activeRow = null;
+  let isPinned = false;
+  let hideTimeoutId = null;
+
+  function getContent(id) {
+    const el = contents.querySelector(`[data-id="${id}"]`);
+    return el ? el.innerHTML : '';
+  }
+
+  function positionPopover(row) {
+    const rect = row.getBoundingClientRect();
+    const popRect = popover.getBoundingClientRect();
+    const viewW = document.documentElement.clientWidth;
+    const scrollY = window.scrollY || document.documentElement.scrollTop;
+    const scrollX = window.scrollX || document.documentElement.scrollLeft;
+
+    const rowCenterX = rect.left + scrollX + rect.width / 2;
+    const rowTopY = rect.top + scrollY;
+    const rowBottomY = rect.bottom + scrollY;
+
+    // Tenta posicionar à direita do row primeiro, depois acima/abaixo
+    let left = rect.right + scrollX + 14;
+    let top = rowTopY;
+    let arrow = 'bottom';
+
+    if (left + popRect.width > scrollX + viewW - 16) {
+      // Não cabe à direita → tenta à esquerda
+      left = rect.left + scrollX - popRect.width - 14;
+      if (left < scrollX + 16) {
+        // Não cabe nem à direita nem à esquerda → centraliza abaixo
+        left = rowCenterX - popRect.width / 2;
+        if (left < scrollX + 16) left = scrollX + 16;
+        if (left + popRect.width > scrollX + viewW - 16) {
+          left = scrollX + viewW - popRect.width - 16;
+        }
+        top = rowBottomY + 14;
+        arrow = 'top';
+      }
+    }
+
+    // Ajusta vertical se sair da viewport
+    const viewH = document.documentElement.clientHeight;
+    if (top + popRect.height > scrollY + viewH - 16) {
+      top = scrollY + viewH - popRect.height - 16;
+    }
+    if (top < scrollY + 16) top = scrollY + 16;
+
+    popover.style.setProperty('--arrow-x', '50%');
+    popover.dataset.arrow = arrow;
+    popover.style.left = left + 'px';
+    popover.style.top = top + 'px';
+  }
+
+  function showPopover(row, pinned) {
+    cancelHide();
+    const id = row.dataset.popoverId;
+    const html = getContent(id);
+    if (!html) return;
+
+    body.innerHTML = html;
+    rows.forEach(r => r.classList.remove('active'));
+    row.classList.add('active');
+
+    activeRow = row;
+    isPinned = pinned;
+
+    popover.removeAttribute('hidden');
+    popover.style.left = '-9999px';
+    popover.style.top = '-9999px';
+    requestAnimationFrame(() => positionPopover(row));
+  }
+
+  function hidePopover() {
+    cancelHide();
+    popover.setAttribute('hidden', '');
+    rows.forEach(r => r.classList.remove('active'));
+    activeRow = null;
+    isPinned = false;
+  }
+
+  function scheduleHide() {
+    cancelHide();
+    hideTimeoutId = setTimeout(() => {
+      if (!isPinned) hidePopover();
+    }, 220);
+  }
+
+  function cancelHide() {
+    if (hideTimeoutId) {
+      clearTimeout(hideTimeoutId);
+      hideTimeoutId = null;
+    }
+  }
+
+  rows.forEach(row => {
+    row.addEventListener('mouseenter', () => {
+      if (isPinned) return;
+      showPopover(row, false);
+    });
+
+    row.addEventListener('mouseleave', () => {
+      if (isPinned) return;
+      scheduleHide();
+    });
+
+    row.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isPinned && activeRow === row) {
+        hidePopover();
+      } else {
+        showPopover(row, true);
+      }
+    });
+
+    row.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (isPinned && activeRow === row) {
+          hidePopover();
+        } else {
+          showPopover(row, true);
+        }
+      }
+    });
+  });
+
+  popover.addEventListener('mouseenter', () => {
+    if (!isPinned) cancelHide();
+  });
+  popover.addEventListener('mouseleave', () => {
+    if (!isPinned) scheduleHide();
+  });
+
+  closeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    hidePopover();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#dev-popover') || e.target.closest('.dev-row')) return;
+    hidePopover();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hidePopover();
+  });
+
+  window.addEventListener('resize', hidePopover);
+  window.addEventListener('scroll', () => {
+    if (activeRow) positionPopover(activeRow);
+  }, { passive: true });
+})();
+</script>
+
+</body>
+</html>
